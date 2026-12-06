@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Editor and formatting
+
+The recommended VS Code extensions are ESLint and Prettier. Formatting and ESLint fixes run when you save a file.
+
+```bash
+npm run format       # Format the project
+npm run format:check # Check formatting without changing files
+npm run lint         # Run ESLint
+```
+
+Project snippets are available in TSX files: `rfc` (component), `npage` (page), `nrootlayout` (root layout), `nclient` (client directive), and `us` (state hook).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,6 +1,19 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const walgong = localFont({
+  src: [
+    { path: "../public/fonts/HSHwalgongGulim-Light.otf", weight: "300" },
+    { path: "../public/fonts/HSHwalgongGulim-SemiLight.otf", weight: "350" },
+    { path: "../public/fonts/HSHwalgongGulim-Regular.otf", weight: "400" },
+    { path: "../public/fonts/HSHwalgongGulim-Medium.otf", weight: "500" },
+    { path: "../public/fonts/HSHwalgongGulim-Bold.otf", weight: "700" },
+  ],
+  variable: "--font-hshwalgong",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${walgong.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
