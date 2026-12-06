@@ -1,5 +1,8 @@
+import Link from "next/link";
 import Image from "next/image";
 import styles from "./start.module.css";
+import { experiences, products } from "./content";
+import SiteNavigation from "./siteNavigation";
 
 export default function StartSection() {
   const photoArray = [
@@ -41,47 +44,10 @@ export default function StartSection() {
     },
   ];
 
-  const products = [
-    {
-      id: 1,
-      title: "어머니표 누룽지",
-      description: "어머니가 직접 만든 누룽지를 판매합니다.",
-    },
-    {
-      id: 2,
-      title: "꿀",
-      description: "매점에서 꿀을 판매합니다.",
-    },
-    {
-      id: 3,
-      title: "효소",
-      description: "여러 종류의 효소 제품을 판매합니다.",
-    },
-    {
-      id: 4,
-      title: "고추장·된장",
-      description: "고추장과 된장을 판매합니다.",
-    },
-  ];
-
-  const experiences = [
-    {
-      id: 1,
-      title: "묵 체험",
-      description: "묵을 직접 쑤고, 다양한 묵 요리를 만들어 볼 수 있습니다.",
-      activities: ["묵 직접 쑤기", "묵무침", "묵전", "묵밥"],
-    },
-    {
-      id: 2,
-      title: "장 만들기 체험",
-      description: "고추장, 된장, 간장을 직접 만들어 보는 체험입니다.",
-      activities: ["고추장 만들기", "된장 만들기", "간장 만들기"],
-    },
-  ];
-
   return (
     <>
       <div className={styles.container}>
+        <SiteNavigation />
         <div className={styles.titleSection}>
           <div className={styles.titleSectionContent}>
             <h1 className={styles.title}>장구목 휴게실 겸 체험장</h1>
@@ -89,9 +55,9 @@ export default function StartSection() {
               className={styles.reservationButton}
               type="button"
               disabled
-              aria-label="예약하기 (링크 연결 전)"
+              aria-label="예약 바로가기 (외부 링크 연결 전)"
             >
-              예약하기
+              예약 바로가기
               <svg
                 aria-hidden="true"
                 className={styles.externalLinkIcon}
@@ -146,6 +112,9 @@ export default function StartSection() {
           <p className={styles.sectionIntro}>
             장구목 휴게실 매점에서 만나보실 수 있는 상품입니다.
           </p>
+          <Link className={styles.sectionMoreLink} href="/shop">
+            상품 자세히 보기 <span aria-hidden="true">↗</span>
+          </Link>
         </header>
         <div className={styles.productGrid}>
           {products.map((product) => (
@@ -169,6 +138,9 @@ export default function StartSection() {
           <p className={styles.sectionIntro}>
             직접 만들고 맛보는 체험 프로그램을 소개합니다.
           </p>
+          <Link className={styles.sectionMoreLink} href="/experience">
+            체험 자세히 보기 <span aria-hidden="true">↗</span>
+          </Link>
         </header>
         <div className={styles.experienceGrid}>
           {experiences.map((experience) => (
@@ -185,6 +157,36 @@ export default function StartSection() {
               </ul>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section
+        className={styles.infoSection}
+        id="directions"
+        aria-labelledby="directions-heading"
+      >
+        <header className={styles.sectionHeader}>
+          <p className={styles.sectionLabel}>VISIT</p>
+          <h2 className={styles.sectionTitle} id="directions-heading">
+            오시는 길
+          </h2>
+          <p className={styles.sectionIntro}>
+            방문에 필요한 위치와 주차 정보를 안내합니다.
+          </p>
+        </header>
+        <div className={styles.experienceGrid}>
+          <article className={styles.infoCard}>
+            <h3 className={styles.infoTitle}>주소와 지도</h3>
+            <p className={styles.infoDescription}>
+              정확한 주소와 지도 바로가기를 준비 중입니다.
+            </p>
+          </article>
+          <article className={styles.infoCard}>
+            <h3 className={styles.infoTitle}>주차 안내</h3>
+            <p className={styles.infoDescription}>
+              방문객이 이용할 수 있는 주차 공간이 마련되어 있습니다.
+            </p>
+          </article>
         </div>
       </section>
     </>

@@ -112,6 +112,7 @@
   white-space: nowrap;
   cursor: not-allowed;
   opacity: 1;
+  text-decoration: none;
 }
 
 .externalLinkIcon {
@@ -159,6 +160,17 @@
   margin: 12px 0 0;
   font-weight: 300;
   line-height: 1.7;
+}
+
+.sectionMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
 
 .productGrid {
