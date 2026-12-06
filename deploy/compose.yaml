@@ -1,0 +1,19 @@
+services:
+  jangunmok-dev:
+    container_name: jangunmok-dev
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    expose:
+      - "3000"
+    networks:
+      - home-proxy
+
+networks:
+  home-proxy:
+    external: true
