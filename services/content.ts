@@ -1,3 +1,12 @@
+// 빈 값("")인 항목은 푸터에 표시되지 않는다.
+export const business = {
+  name: "장구목 휴게실",
+  owner: "",
+  registrationNumber: "",
+  address: "전북특별자치도 순창군 동계면 장군목길 538-11",
+  phone: "0502-5553-6391",
+};
+
 export const products = [
   {
     id: 1,
@@ -16,8 +25,8 @@ export const products = [
   },
   {
     id: 4,
-    title: "고추장·된장",
-    description: "고추장과 된장을 판매합니다.",
+    title: "고추장·된장·간장",
+    description: "고추장, 된장, 간장을 판매합니다.",
   },
 ];
 

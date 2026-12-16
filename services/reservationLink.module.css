@@ -1,0 +1,30 @@
+.link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--foreground);
+  border-radius: 9999px;
+  background: var(--accent);
+  color: white;
+  font-family: var(--font-hshwalgong), sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--foreground);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+}

@@ -1,5 +1,6 @@
 import InformationPage from "@/services/informationPage";
 import { experiences } from "@/services/content";
+import ReservationLink from "@/services/reservationLink";
 import styles from "@/services/informationPage.module.css";
 
 export default function ExperiencePage() {
@@ -7,7 +8,8 @@ export default function ExperiencePage() {
     <InformationPage
       eyebrow="EXPERIENCE"
       title="체험 프로그램"
-      introduction="예약을 통해 개인과 단체 모두 체험 프로그램을 이용하실 수 있습니다."
+      introduction="개인과 단체 모두 카카오톡으로 예약하실 수 있습니다."
+      action={<ReservationLink />}
     >
       <div className={styles.cardGrid}>
         {experiences.map((experience) => (
@@ -28,15 +30,6 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
-      <section className={styles.notice}>
-        <h2>예약 안내</h2>
-        <p>
-          체험은 사전 예약이 가능하며, 개인과 단체 모두 이용하실 수 있습니다.
-        </p>
-        <p className={styles.pending}>
-          예약 연락처와 신청 방법은 확인 후 추가할 예정입니다.
-        </p>
-      </section>
     </InformationPage>
   );
 }

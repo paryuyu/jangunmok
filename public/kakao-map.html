@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>장구목 휴게실 약도</title>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      /* 카카오 스크립트가 지정하는 고정 폭(640px) 대신 iframe 폭에 맞춘다. */
+      .root_daum_roughmap {
+        width: 100% !important;
+      }
+
+      /* 지도 아래의 로드뷰·길찾기 줄과 주소·전화 영역을 숨긴다. */
+      .root_daum_roughmap .wrap_controllers,
+      .root_daum_roughmap .cont {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      카카오맵 약도 서비스.
+      로더가 document.write를 사용해 React 안에서는 동작하지 않으므로
+      별도 문서로 분리하고 services/start.tsx에서 iframe으로 불러온다.
+    -->
+    <div
+      id="daumRoughmapContainer1797398375085"
+      class="root_daum_roughmap root_daum_roughmap_landing"
+    ></div>
+    <script
+      charset="UTF-8"
+      class="daum_roughmap_loader_script"
+      src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"
+    ></script>
+    <script charset="UTF-8">
+      new daum.roughmap.Lander({
+        timestamp: "1797398375085",
+        key: "6spe9wvktz8",
+        mapWidth: "640",
+        mapHeight: "360",
+      }).render();
+    </script>
+  </body>
+</html>

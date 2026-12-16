@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./start.module.css";
-import { experiences, products } from "./content";
+import { business, experiences, products } from "./content";
+import ReservationLink from "./reservationLink";
 import SiteNavigation from "./siteNavigation";
 
 export default function StartSection() {
@@ -51,28 +52,7 @@ export default function StartSection() {
         <div className={styles.titleSection}>
           <div className={styles.titleSectionContent}>
             <h1 className={styles.title}>장구목 휴게실 겸 체험장</h1>
-            <button
-              className={styles.reservationButton}
-              type="button"
-              disabled
-              aria-label="예약 바로가기 (외부 링크 연결 전)"
-            >
-              예약 바로가기
-              <svg
-                aria-hidden="true"
-                className={styles.externalLinkIcon}
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M5 11 11 5M5.5 5H11v5.5"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
-              </svg>
-            </button>
+            <ReservationLink />
           </div>
         </div>
         <section className={styles.photoGrid} aria-label="대표 이미지">
@@ -178,8 +158,14 @@ export default function StartSection() {
           <article className={styles.infoCard}>
             <h3 className={styles.infoTitle}>주소와 지도</h3>
             <p className={styles.infoDescription}>
-              정확한 주소와 지도 바로가기를 준비 중입니다.
+              {business.address}
             </p>
+            <iframe
+              className={styles.map}
+              src="/kakao-map.html"
+              title="장구목 휴게실 카카오맵 약도"
+              loading="lazy"
+            />
           </article>
           <article className={styles.infoCard}>
             <h3 className={styles.infoTitle}>주차 안내</h3>
