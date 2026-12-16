@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
 import { products } from "@/services/content";
 import styles from "@/services/informationPage.module.css";
+
+export const metadata: Metadata = {
+  title: "매점 상품",
+};
 
 export default function ShopPage() {
   return (

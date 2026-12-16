@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
 import { experiences } from "@/services/content";
 import ReservationLink from "@/services/reservationLink";
 import styles from "@/services/informationPage.module.css";
+
+export const metadata: Metadata = {
+  title: "체험 프로그램",
+};
 
 export default function ExperiencePage() {
   return (
