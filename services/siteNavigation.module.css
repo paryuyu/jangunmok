@@ -1,13 +1,18 @@
+.header {
+  flex: 0 0 auto;
+}
+
 .navigation {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
+  min-height: var(--site-header-height);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 16px 48px;
+  padding: 16px var(--page-gutter);
 }
 
 .brand {
@@ -33,21 +38,20 @@
 }
 
 .link:hover,
-.link:focus-visible {
+.link:focus-visible,
+.link[aria-current="page"] {
   border-bottom-color: var(--accent);
 }
 
-@media (min-width: 761px) and (max-width: 1100px) {
-  .navigation {
-    max-width: 760px;
-  }
+.link[aria-current="page"] {
+  font-weight: 500;
 }
 
 @media (max-width: 760px) {
   .navigation {
     align-items: flex-start;
     flex-direction: column;
-    padding: 12px 24px;
+    padding-block: 12px;
   }
 
   .links {

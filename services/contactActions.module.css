@@ -1,0 +1,12 @@
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .actions {
+    align-self: flex-end;
+  }
+}

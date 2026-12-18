@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import SiteNavigation from "./siteNavigation";
 import styles from "./informationPage.module.css";
 
 type InformationPageProps = {
@@ -7,7 +6,7 @@ type InformationPageProps = {
   title: string;
   introduction: string;
   action?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export default function InformationPage({
@@ -18,8 +17,7 @@ export default function InformationPage({
   children,
 }: InformationPageProps) {
   return (
-    <main className={styles.page}>
-      <SiteNavigation />
+    <div className={styles.page}>
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>{eyebrow}</p>
@@ -28,7 +26,7 @@ export default function InformationPage({
         </div>
         {action}
       </header>
-      <div className={styles.content}>{children}</div>
-    </main>
+      {children && <div className={styles.content}>{children}</div>}
+    </div>
   );
 }

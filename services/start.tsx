@@ -1,62 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./start.module.css";
-import { business, experiences, products } from "./content";
-import ReservationLink from "./reservationLink";
-import SiteNavigation from "./siteNavigation";
+import { business, experiences, mapLinks, photos, products } from "./content";
+import ContactActions from "./contactActions";
+import CopyAddressButton from "./copyAddressButton";
+
+const visitDetails = [
+  { label: "영업시간", value: business.hours },
+  { label: "휴무일", value: business.closedDays },
+  { label: "좌석", value: business.seats },
+  { label: "주차", value: business.parking },
+  { label: "문의", value: business.phone },
+].filter((detail) => detail.value);
 
 export default function StartSection() {
-  const photoArray = [
-    {
-      id: 1,
-      title: "휴게 공간",
-      alt: "숲속에 자리한 작은 휴게 공간",
-      src: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      id: 2,
-      title: "실내 공간",
-      alt: "따뜻한 분위기의 실내 공간",
-      src: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      id: 3,
-      title: "자연 풍경",
-      alt: "산과 호수가 어우러진 자연 풍경",
-      src: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      id: 4,
-      title: "숲길 산책",
-      alt: "나무가 우거진 숲길",
-      src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
-    },
-     {
-      id: 5,
-       title: "산과 호수",
-       alt: "산과 호수가 어우러진 풍경",
-       src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
-     },
-     {
-      id: 6,
-       title: "숲 풍경",
-       alt: "햇살이 비치는 숲 풍경",
-       src: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80",
-    },
-  ];
-
   return (
     <>
       <div className={styles.container}>
-        <SiteNavigation />
         <div className={styles.titleSection}>
           <div className={styles.titleSectionContent}>
             <h1 className={styles.title}>장구목 휴게실 겸 체험장</h1>
-            <ReservationLink />
+            <ContactActions />
           </div>
         </div>
         <section className={styles.photoGrid} aria-label="대표 이미지">
-          {photoArray.map((photo) => (
+          {photos.map((photo) => (
             <article className={styles.photoCard} key={photo.id}>
               <span className={styles.photoNumber} aria-hidden="true">
                 {String(photo.id).padStart(2, "0")}
@@ -74,16 +42,21 @@ export default function StartSection() {
         </section>
         <div className={styles.descriptionRow}>
           <section className={styles.descriptionSection}>
-            안녕하세요. 저희 장구목 휴게실은 휴게실과 매점, 체험장으로 이용하실 수 있는 공간입니다.
+            안녕하세요. 저희 장구목 휴게실은 휴게실과 매점, 체험장으로 이용하실
+            수 있는 공간입니다.
             <br />
             체험은 예약이 가능하며, 개인 및 단체 모두 이용이 가능합니다.
             <br />
-            좌석은 약 40석 이상이 구비되어 있으며, 주차 공간도 구비되어 있습니다.
+            좌석은 약 40석 이상이 구비되어 있으며, 주차 공간도 구비되어
+            있습니다.
           </section>
         </div>
       </div>
 
-      <section className={styles.infoSection} aria-labelledby="products-heading">
+      <section
+        className={styles.infoSection}
+        aria-labelledby="products-heading"
+      >
         <header className={styles.sectionHeader}>
           <p className={styles.sectionLabel}>SHOP</p>
           <h2 className={styles.sectionTitle} id="products-heading">
@@ -109,7 +82,10 @@ export default function StartSection() {
         </div>
       </section>
 
-      <section className={styles.infoSection} aria-labelledby="experiences-heading">
+      <section
+        className={styles.infoSection}
+        aria-labelledby="experiences-heading"
+      >
         <header className={styles.sectionHeader}>
           <p className={styles.sectionLabel}>EXPERIENCE</p>
           <h2 className={styles.sectionTitle} id="experiences-heading">
@@ -151,27 +127,46 @@ export default function StartSection() {
             오시는 길
           </h2>
           <p className={styles.sectionIntro}>
-            방문에 필요한 위치와 주차 정보를 안내합니다.
+            방문에 필요한 위치와 이용 정보를 안내합니다.
           </p>
         </header>
         <div className={styles.experienceGrid}>
           <article className={styles.infoCard}>
             <h3 className={styles.infoTitle}>주소와 지도</h3>
-            <p className={styles.infoDescription}>
-              {business.address}
-            </p>
+            <div className={styles.addressRow}>
+              <p className={styles.infoDescription}>{business.address}</p>
+              <CopyAddressButton address={business.address} />
+            </div>
             <iframe
               className={styles.map}
               src="/kakao-map.html"
               title="장구목 휴게실 카카오맵 약도"
               loading="lazy"
             />
+            <div className={styles.mapLinks}>
+              {mapLinks.map((link) => (
+                <a
+                  className={styles.sectionMoreLink}
+                  href={link.href}
+                  key={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
           </article>
           <article className={styles.infoCard}>
-            <h3 className={styles.infoTitle}>주차 안내</h3>
-            <p className={styles.infoDescription}>
-              방문객이 이용할 수 있는 주차 공간이 마련되어 있습니다.
-            </p>
+            <h3 className={styles.infoTitle}>이용 안내</h3>
+            <dl className={styles.visitDetails}>
+              {visitDetails.map(({ label, value }) => (
+                <div className={styles.visitDetail} key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </article>
         </div>
       </section>

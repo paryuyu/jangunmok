@@ -9,10 +9,10 @@
   justify-content: space-between;
   gap: 24px;
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 24px 48px;
+  padding: 24px var(--page-gutter);
 }
 
 .title {
@@ -27,10 +27,10 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
   box-sizing: border-box;
   margin: 32px auto;
-  padding: 0 48px;
+  padding: 0 var(--page-gutter);
 }
 
 .photoCard {
@@ -89,26 +89,27 @@
   display: flex;
   justify-content: flex-end;
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 var(--page-gutter);
 }
 
+/* 첫 화면: 헤더를 뺀 나머지 화면 높이를 채운다. 내용이 더 길면 늘어난다. */
 .container {
-  height: 100dvh;
+  min-height: calc(100dvh - var(--site-header-height));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: 48px;
+  padding-bottom: 48px;
 }
 
 .infoSection {
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 64px 48px;
+  padding: 64px var(--page-gutter);
 }
 
 .sectionHeader {
@@ -197,6 +198,49 @@
   border: 0;
 }
 
+.addressRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.visitDetails {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.visitDetail {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid #d8d0c7;
+  line-height: 1.7;
+}
+
+.visitDetail:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.visitDetail dt {
+  font-weight: 500;
+}
+
+.visitDetail dd {
+  margin: 0;
+  font-weight: 300;
+}
+
 .activityList {
   display: grid;
   gap: 8px;
@@ -212,13 +256,6 @@
 }
 
 @media (min-width: 761px) and (max-width: 1100px) {
-  .titleSectionContent,
-  .photoGrid,
-  .descriptionRow,
-  .infoSection {
-    max-width: 760px;
-  }
-
   .photoGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -230,11 +267,9 @@
 
 @media (max-width: 760px) {
   .container {
-    height: auto;
-    min-height: 100dvh;
     justify-content: flex-start;
     gap: 24px;
-    padding-block: 24px;
+    padding-bottom: 24px;
   }
 
   .titleSection {
@@ -245,7 +280,6 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 16px;
-    padding: 24px;
   }
 
   .title {
@@ -253,15 +287,10 @@
     line-height: 1.3;
   }
 
-  .titleSectionContent > a {
-    align-self: flex-end;
-  }
-
   .photoGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin: 0 auto;
-    padding: 0 24px;
   }
 
   .descriptionSection {
@@ -269,12 +298,8 @@
     padding: 20px 24px;
   }
 
-  .descriptionRow {
-    padding: 0 24px;
-  }
-
   .infoSection {
-    padding: 48px 24px;
+    padding-block: 48px;
   }
 
   .productGrid,

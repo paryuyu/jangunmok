@@ -7,6 +7,8 @@ export default function SiteFooter() {
     { label: "사업자등록번호", value: business.registrationNumber },
     { label: "주소", value: business.address },
     { label: "연락처", value: business.phone, href: `tel:${business.phone}` },
+    { label: "영업시간", value: business.hours },
+    { label: "휴무일", value: business.closedDays },
   ].filter((detail) => detail.value);
 
   return (

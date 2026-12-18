@@ -1,12 +1,11 @@
+import { business } from "./content";
 import styles from "./reservationLink.module.css";
-
-const KAKAO_CHAT_URL = "https://pf.kakao.com/_sjDxkn/chat";
 
 export default function ReservationLink() {
   return (
     <a
       className={styles.link}
-      href={KAKAO_CHAT_URL}
+      href={business.kakaoChatUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="카톡으로 예약하기 (새 창)"

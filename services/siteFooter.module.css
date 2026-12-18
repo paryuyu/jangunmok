@@ -8,10 +8,10 @@
 
 .inner {
   width: 100%;
-  max-width: 1496px;
+  max-width: var(--page-max-width);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 32px 48px;
+  padding: 32px var(--page-gutter);
 }
 
 .name {
@@ -52,15 +52,9 @@
   font-size: 0.85rem;
 }
 
-@media (min-width: 761px) and (max-width: 1100px) {
-  .inner {
-    max-width: 760px;
-  }
-}
-
 @media (max-width: 760px) {
   .inner {
-    padding: 24px;
+    padding-block: 24px;
   }
 
   .details {

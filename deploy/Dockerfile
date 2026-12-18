@@ -9,6 +9,9 @@ RUN npm ci
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# 공유 미리보기·사이트맵에 들어갈 배포 주소 (예: https://example.com)
+ARG SITE_URL
+ENV SITE_URL=$SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

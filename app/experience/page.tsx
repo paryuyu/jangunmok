@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
 import { experiences } from "@/services/content";
-import ReservationLink from "@/services/reservationLink";
+import ContactActions from "@/services/contactActions";
 import styles from "@/services/informationPage.module.css";
 
 export const metadata: Metadata = {
@@ -13,8 +13,8 @@ export default function ExperiencePage() {
     <InformationPage
       eyebrow="EXPERIENCE"
       title="체험 프로그램"
-      introduction="개인과 단체 모두 카카오톡으로 예약하실 수 있습니다."
-      action={<ReservationLink />}
+      introduction="개인과 단체 모두 카카오톡이나 전화로 예약하실 수 있습니다."
+      action={<ContactActions />}
     >
       <div className={styles.cardGrid}>
         {experiences.map((experience) => (
