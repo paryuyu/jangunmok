@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
 import { products } from "@/services/content";
+import PhotoSlot from "@/services/photoSlot";
 import styles from "@/services/informationPage.module.css";
 
 export const metadata: Metadata = {
@@ -17,6 +18,13 @@ export default function ShopPage() {
       <div className={styles.cardGrid}>
         {products.map((product) => (
           <article className={styles.card} key={product.id}>
+            <PhotoSlot
+              className={styles.cardPhoto}
+              src={product.photo}
+              label={product.title}
+              ratio="4 / 3"
+              sizes="(max-width: 760px) 100vw, 700px"
+            />
             <span className={styles.cardNumber}>
               {String(product.id).padStart(2, "0")}
             </span>

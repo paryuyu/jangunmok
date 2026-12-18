@@ -1,0 +1,77 @@
+.profile {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 32px;
+  border: 1px solid #d8d0c7;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 55%);
+}
+
+.photo {
+  border: 1px solid var(--foreground);
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-family: var(--font-hshwalgong), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-hshwalgong), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+}
+
+.role {
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+
+.introduction {
+  max-width: 720px;
+  margin: 20px 0 0;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.career {
+  display: grid;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid #d8d0c7;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.year {
+  color: var(--accent);
+  font-family: var(--font-hshwalgong), sans-serif;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .photo {
+    max-width: 320px;
+  }
+}

@@ -56,6 +56,10 @@
   text-underline-offset: 4px;
 }
 
+.hostProfile {
+  margin-bottom: 32px;
+}
+
 .cardGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,6 +71,11 @@
   border: 1px solid rgb(40 37 33 / 25%);
   border-radius: 12px;
   background: rgb(255 255 255 / 55%);
+}
+
+.cardPhoto {
+  margin-bottom: 16px;
+  border-radius: 8px;
 }
 
 .cardNumber {

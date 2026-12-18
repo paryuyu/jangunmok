@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
 import { experiences } from "@/services/content";
 import ContactActions from "@/services/contactActions";
+import HostProfile from "@/services/hostProfile";
+import PhotoSlot from "@/services/photoSlot";
 import styles from "@/services/informationPage.module.css";
 
 export const metadata: Metadata = {
@@ -16,9 +18,17 @@ export default function ExperiencePage() {
       introduction="개인과 단체 모두 카카오톡이나 전화로 예약하실 수 있습니다."
       action={<ContactActions />}
     >
+      <HostProfile className={styles.hostProfile} />
       <div className={styles.cardGrid}>
         {experiences.map((experience) => (
           <article className={styles.card} key={experience.id}>
+            <PhotoSlot
+              className={styles.cardPhoto}
+              src={experience.photo}
+              label={experience.title}
+              ratio="16 / 9"
+              sizes="(max-width: 760px) 100vw, 700px"
+            />
             <span className={styles.cardNumber}>
               {String(experience.id).padStart(2, "0")}
             </span>

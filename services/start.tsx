@@ -1,9 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import styles from "./start.module.css";
 import { business, experiences, mapLinks, photos, products } from "./content";
 import ContactActions from "./contactActions";
 import CopyAddressButton from "./copyAddressButton";
+import HostProfile from "./hostProfile";
+import PhotoSlot from "./photoSlot";
 
 const visitDetails = [
   { label: "영업시간", value: business.hours },
@@ -29,12 +30,10 @@ export default function StartSection() {
               <span className={styles.photoNumber} aria-hidden="true">
                 {String(photo.id).padStart(2, "0")}
               </span>
-              <Image
+              <PhotoSlot
                 className={styles.thumbnail}
                 src={photo.src}
-                alt={photo.alt}
-                width={480}
-                height={480}
+                label={photo.label}
                 sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 220px"
               />
             </article>
@@ -72,6 +71,13 @@ export default function StartSection() {
         <div className={styles.productGrid}>
           {products.map((product) => (
             <article className={styles.infoCard} key={product.id}>
+              <PhotoSlot
+                className={styles.cardPhoto}
+                src={product.photo}
+                label={product.title}
+                ratio="4 / 3"
+                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 340px"
+              />
               <span className={styles.infoNumber}>
                 {String(product.id).padStart(2, "0")}
               </span>
@@ -101,6 +107,13 @@ export default function StartSection() {
         <div className={styles.experienceGrid}>
           {experiences.map((experience) => (
             <article className={styles.infoCard} key={experience.id}>
+              <PhotoSlot
+                className={styles.cardPhoto}
+                src={experience.photo}
+                label={experience.title}
+                ratio="16 / 9"
+                sizes="(max-width: 760px) 100vw, 700px"
+              />
               <span className={styles.infoNumber}>
                 {String(experience.id).padStart(2, "0")}
               </span>
@@ -115,6 +128,8 @@ export default function StartSection() {
           ))}
         </div>
       </section>
+
+      <HostProfile className={styles.hostProfile} />
 
       <section
         className={styles.infoSection}
@@ -167,6 +182,13 @@ export default function StartSection() {
                 </div>
               ))}
             </dl>
+            <PhotoSlot
+              className={styles.entrancePhoto}
+              src={business.entrancePhoto}
+              label="입구·주차장"
+              ratio="16 / 9"
+              sizes="(max-width: 760px) 100vw, 700px"
+            />
           </article>
         </div>
       </section>

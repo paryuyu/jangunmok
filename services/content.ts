@@ -13,6 +13,8 @@ export const business = {
   closedDays: "",
   seats: "약 40석 이상",
   parking: "방문객이 이용할 수 있는 주차 공간이 마련되어 있습니다.",
+  // 처음 오시는 분이 알아보기 쉽게 입구나 주차장 사진
+  entrancePhoto: "",
 };
 
 const encodedAddress = encodeURIComponent(business.address);
@@ -28,60 +30,62 @@ export const mapLinks = [
   },
 ];
 
-// TODO: 지금은 무료 사진(Unsplash) 임시 이미지다. 실제 장소 사진으로 바꿔야 한다.
-// 사진 파일을 public/photos/에 넣고 src를 "/photos/파일명.jpg"로 바꾸면 된다.
+// 사진 넣는 법: 사진 파일을 public/photos/에 넣고 src(또는 photo)에 "/photos/파일명.jpg"를 적는다.
+// 비워 두면 그 자리에 "사진 자리" 표시가 나온다.
+
+// 메인 첫 화면의 대표 사진 6장. label은 어떤 사진이 들어갈 자리인지다.
 export const photos = [
-  {
-    id: 1,
-    alt: "숲속에 자리한 작은 휴게 공간",
-    src: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 2,
-    alt: "따뜻한 분위기의 실내 공간",
-    src: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 3,
-    alt: "산과 호수가 어우러진 자연 풍경",
-    src: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 4,
-    alt: "나무가 우거진 숲길",
-    src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 5,
-    alt: "산과 호수가 어우러진 풍경",
-    src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 6,
-    alt: "햇살이 비치는 숲 풍경",
-    src: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80",
-  },
+  { id: 1, label: "휴게실 외관", src: "" },
+  { id: 2, label: "휴게실 실내", src: "" },
+  { id: 3, label: "매점", src: "" },
+  { id: 4, label: "묵 체험", src: "" },
+  { id: 5, label: "장 만들기 체험", src: "" },
+  { id: 6, label: "주변 풍경", src: "" },
 ];
+
+// 체험을 진행하는 분 소개. name이 비어 있으면 소개 칸 전체가 화면에 나오지 않는다.
+export const host = {
+  // 칸 제목. "만드는 사람", "대표 소개" 등으로 바꿔도 된다.
+  label: "체험 선생님",
+  // TODO: 아래는 화면 확인용 더미 값이다. 실제 정보로 바꿔야 한다.
+  name: "○○○ 선생님",
+  role: "장구목 휴게실 대표 · 묵·장 만들기 체험 진행",
+  photo: "",
+  introduction:
+    "순창에서 나고 자라 30년 넘게 직접 묵을 쑤고 장을 담가 왔습니다. 집에서 해 먹던 방식 그대로, 처음 오신 분도 쉽게 따라 하실 수 있게 알려드립니다.",
+  // 이력. year는 비워도 된다.
+  career: [
+    { year: "2024", text: "○○군 전통음식 체험 프로그램 운영" },
+    { year: "2021", text: "○○ 전통 장류 경연대회 수상" },
+    { year: "2019", text: "○○ 방송 '○○○○' 출연" },
+    { year: "2015", text: "○○ 자격증 취득" },
+    { text: "○○ 마을 부녀회 장 담그기 강의" },
+  ] as { year?: string; text: string }[],
+};
 
 export const products = [
   {
     id: 1,
     title: "어머니표 누룽지",
+    photo: "",
     description: "어머니가 직접 만든 누룽지를 판매합니다.",
   },
   {
     id: 2,
     title: "꿀",
+    photo: "",
     description: "매점에서 꿀을 판매합니다.",
   },
   {
     id: 3,
     title: "효소",
+    photo: "",
     description: "여러 종류의 효소 제품을 판매합니다.",
   },
   {
     id: 4,
     title: "고추장·된장·간장",
+    photo: "",
     description: "고추장, 된장, 간장을 판매합니다.",
   },
 ];
@@ -90,12 +94,14 @@ export const experiences = [
   {
     id: 1,
     title: "묵 체험",
+    photo: "",
     description: "묵을 직접 쑤고, 다양한 묵 요리를 만들어 볼 수 있습니다.",
     activities: ["묵 직접 쑤기", "묵무침", "묵전", "묵밥"],
   },
   {
     id: 2,
     title: "장 만들기 체험",
+    photo: "",
     description: "고추장, 된장, 간장을 직접 만들어 보는 체험입니다.",
     activities: ["고추장 만들기", "된장 만들기", "간장 만들기"],
   },
