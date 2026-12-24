@@ -1,5 +1,6 @@
 .button {
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 6px 16px;
   border: 1px solid var(--foreground);
   border-radius: 9999px;
   background: transparent;

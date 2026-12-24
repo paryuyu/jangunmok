@@ -121,7 +121,7 @@
   font-weight: 300;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .header {
     align-items: flex-start;
     flex-direction: column;

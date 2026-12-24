@@ -16,7 +16,7 @@ export default function HostProfile({ className }: { className?: string }) {
         src={host.photo}
         label={`${host.label} ${host.name}`}
         ratio="4 / 5"
-        sizes="(max-width: 760px) 100vw, 320px"
+        sizes="(max-width: 699px) 320px, (max-width: 1100px) 220px, 320px"
       />
       <div className={styles.body}>
         <p className={styles.label}>{host.label}</p>

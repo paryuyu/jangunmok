@@ -27,7 +27,7 @@ export default function ExperiencePage() {
               src={experience.photo}
               label={experience.title}
               ratio="16 / 9"
-              sizes="(max-width: 760px) 100vw, 700px"
+              sizes="(max-width: 699px) 100vw, (max-width: 1100px) 50vw, 700px"
             />
             <span className={styles.cardNumber}>
               {String(experience.id).padStart(2, "0")}

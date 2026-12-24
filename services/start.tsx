@@ -1,6 +1,14 @@
 import Link from "next/link";
+import { cn } from "@/utils/classnames";
 import styles from "./start.module.css";
-import { business, experiences, mapLinks, photos, products } from "./content";
+import {
+  business,
+  experiences,
+  mapLinks,
+  photos,
+  products,
+  tmapLink,
+} from "./content";
 import ContactActions from "./contactActions";
 import CopyAddressButton from "./copyAddressButton";
 import HostProfile from "./hostProfile";
@@ -34,7 +42,7 @@ export default function StartSection() {
                 className={styles.thumbnail}
                 src={photo.src}
                 label={photo.label}
-                sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 220px"
+                sizes="(max-width: 699px) 50vw, (max-width: 1100px) 33vw, 220px"
               />
             </article>
           ))}
@@ -76,7 +84,7 @@ export default function StartSection() {
                 src={product.photo}
                 label={product.title}
                 ratio="4 / 3"
-                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 340px"
+                sizes="(max-width: 699px) 100vw, (max-width: 1100px) 50vw, 340px"
               />
               <span className={styles.infoNumber}>
                 {String(product.id).padStart(2, "0")}
@@ -112,7 +120,7 @@ export default function StartSection() {
                 src={experience.photo}
                 label={experience.title}
                 ratio="16 / 9"
-                sizes="(max-width: 760px) 100vw, 700px"
+                sizes="(max-width: 699px) 100vw, (max-width: 1100px) 50vw, 700px"
               />
               <span className={styles.infoNumber}>
                 {String(experience.id).padStart(2, "0")}
@@ -159,6 +167,12 @@ export default function StartSection() {
               loading="lazy"
             />
             <div className={styles.mapLinks}>
+              <a
+                className={cn(styles.sectionMoreLink, styles.tmapLink)}
+                href={tmapLink.href}
+              >
+                {tmapLink.label} <span aria-hidden="true">↗</span>
+              </a>
               {mapLinks.map((link) => (
                 <a
                   className={styles.sectionMoreLink}
@@ -187,7 +201,7 @@ export default function StartSection() {
               src={business.entrancePhoto}
               label="입구·주차장"
               ratio="16 / 9"
-              sizes="(max-width: 760px) 100vw, 700px"
+              sizes="(max-width: 699px) 100vw, (max-width: 1100px) 50vw, 700px"
             />
           </article>
         </div>

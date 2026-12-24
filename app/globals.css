@@ -43,13 +43,14 @@
   --site-header-height: 72px;
 }
 
-@media (min-width: 761px) and (max-width: 1100px) {
+/* 태블릿: 화면 폭을 그대로 쓰고 좌우 여백만 줄인다. */
+@media (min-width: 700px) and (max-width: 1100px) {
   :root {
-    --page-max-width: 760px;
+    --page-gutter: 32px;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   :root {
     --page-gutter: 24px;
     --site-header-height: 0px;

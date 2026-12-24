@@ -12,7 +12,7 @@
   min-height: var(--site-header-height);
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 16px var(--page-gutter);
+  padding: 12px var(--page-gutter);
 }
 
 .brand {
@@ -30,6 +30,10 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
   padding-block: 8px;
   border-bottom: 1px solid transparent;
   color: var(--foreground);
@@ -47,7 +51,7 @@
   font-weight: 500;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .navigation {
     align-items: flex-start;
     flex-direction: column;

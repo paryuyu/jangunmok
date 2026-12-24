@@ -1,19 +1,16 @@
 // 사이트에 나오는 업체 정보는 모두 여기서 관리한다.
 // 빈 값("")인 항목은 화면(푸터, 이용 안내)에 표시되지 않는다.
 export const business = {
-  name: "장구목 휴게실",
-  owner: "",
-  registrationNumber: "",
+  name: "장구목 휴게실 겸 체험장",
+  owner: "이정순",
+  registrationNumber: "585-27-02108",
   address: "전북특별자치도 순창군 동계면 장군목길 538-11",
   phone: "0502-5553-6391",
   kakaoChatUrl: "https://pf.kakao.com/_sjDxkn/chat",
-  // 예: "매일 09:00 ~ 18:00"
-  hours: "",
-  // 예: "매주 월요일"
+  hours: "매일 09:00 ~ 18:00",
   closedDays: "",
   seats: "약 40석 이상",
   parking: "방문객이 이용할 수 있는 주차 공간이 마련되어 있습니다.",
-  // 처음 오시는 분이 알아보기 쉽게 입구나 주차장 사진
   entrancePhoto: "",
 };
 
@@ -29,6 +26,15 @@ export const mapLinks = [
     href: `https://map.naver.com/p/search/${encodedAddress}`,
   },
 ];
+
+// 티맵 앱을 열어 목적지로 넘기는 링크. 앱이 설치된 휴대폰·태블릿에서만 동작한다.
+// 좌표는 카카오 약도(public/kakao-map.html)의 핀 위치다. 주소가 바뀌면 함께 고친다.
+const location = { latitude: 35.461564, longitude: 127.203277 };
+
+export const tmapLink = {
+  label: "티맵으로 길안내",
+  href: `tmap://route?rGoName=${encodeURIComponent("장구목 휴게실")}&rGoX=${location.longitude}&rGoY=${location.latitude}`,
+};
 
 // 사진 넣는 법: 사진 파일을 public/photos/에 넣고 src(또는 photo)에 "/photos/파일명.jpg"를 적는다.
 // 비워 두면 그 자리에 "사진 자리" 표시가 나온다.

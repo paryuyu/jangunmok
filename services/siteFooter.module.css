@@ -1,7 +1,8 @@
 .footer {
   margin-top: auto;
   border-top: 1px solid rgb(40 37 33 / 25%);
-  font-size: 0.9rem;
+  color: #736b62;
+  font-size: 0.7rem;
   font-weight: 300;
   line-height: 1.7;
 }
@@ -15,9 +16,9 @@
 }
 
 .name {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-family: var(--font-hshwalgong), sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
@@ -47,12 +48,11 @@
 }
 
 .copyright {
-  margin: 16px 0 0;
-  color: #665f57;
-  font-size: 0.85rem;
+  margin: 12px 0 0;
+  font-size: 0.65rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 699px) {
   .inner {
     padding-block: 24px;
   }
