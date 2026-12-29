@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>장구목 휴게실</title>
+  <rect width="64" height="64" rx="14" fill="#ff7700"/>
+  <path d="M11 30 32 13l21 17" fill="none" stroke="#faf7f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 36h34a17 14 0 0 1-10 12.7V52H25v-3.3A17 14 0 0 1 15 36Z" fill="#faf7f0"/>
+</svg>

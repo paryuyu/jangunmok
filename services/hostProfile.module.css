@@ -50,7 +50,7 @@
 
 .career li {
   display: grid;
-  grid-template-columns: 4.5em minmax(0, 1fr);
+  grid-template-columns: 8em minmax(0, 1fr);
   gap: 16px;
   padding-block: 10px;
   border-top: 1px solid #d8d0c7;
@@ -63,7 +63,17 @@
   grid-column: 2;
 }
 
+/* 연도가 있는 경력이 하나도 없으면 연도 칸을 없앤다. */
+.career:not(:has(.year)) li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.career:not(:has(.year)) li > :only-child {
+  grid-column: 1;
+}
+
 .year {
+  white-space: nowrap;
   color: var(--accent);
   font-family: var(--font-hshwalgong), sans-serif;
   font-weight: 700;

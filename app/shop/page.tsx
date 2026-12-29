@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InformationPage from "@/services/informationPage";
-import { products } from "@/services/content";
+import { business, products } from "@/services/content";
 import PhotoSlot from "@/services/photoSlot";
 import styles from "@/services/informationPage.module.css";
 
@@ -15,6 +15,7 @@ export default function ShopPage() {
       title="매점 상품"
       introduction="장구목 휴게실 매점에서 만나보실 수 있는 상품입니다."
     >
+      {business.voucher && <p className={styles.notice}>{business.voucher}</p>}
       <div className={styles.cardGrid}>
         {products.map((product) => (
           <article className={styles.card} key={product.id}>

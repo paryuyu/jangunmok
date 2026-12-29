@@ -19,6 +19,8 @@ const visitDetails = [
   { label: "휴무일", value: business.closedDays },
   { label: "좌석", value: business.seats },
   { label: "주차", value: business.parking },
+  { label: "푸드카", value: business.foodTruck },
+  { label: "상품권", value: business.voucher },
   { label: "문의", value: business.phone },
 ].filter((detail) => detail.value);
 
@@ -54,6 +56,12 @@ export default function StartSection() {
             <br />
             체험은 예약이 가능하며, 개인 및 단체 모두 이용이 가능합니다.
             <br />
+            {business.foodTruck && (
+              <>
+                푸드카에서는 묵 요리와 음료를 판매합니다.
+                <br />
+              </>
+            )}
             좌석은 약 40석 이상이 구비되어 있으며, 주차 공간도 구비되어
             있습니다.
           </section>
@@ -72,6 +80,9 @@ export default function StartSection() {
           <p className={styles.sectionIntro}>
             장구목 휴게실 매점에서 만나보실 수 있는 상품입니다.
           </p>
+          {business.voucher && (
+            <p className={styles.price}>{business.voucher}</p>
+          )}
           <Link className={styles.sectionMoreLink} href="/shop">
             상품 자세히 보기 <span aria-hidden="true">↗</span>
           </Link>
@@ -127,6 +138,14 @@ export default function StartSection() {
               </span>
               <h3 className={styles.infoTitle}>{experience.title}</h3>
               <p className={styles.infoDescription}>{experience.description}</p>
+              {experience.price && (
+                <p className={styles.price}>1인 체험비 {experience.price}</p>
+              )}
+              {experience.duration && (
+                <p className={styles.duration}>
+                  소요 시간 {experience.duration}
+                </p>
+              )}
               <ul className={styles.activityList}>
                 {experience.activities.map((activity) => (
                   <li key={activity}>{activity}</li>
@@ -192,7 +211,18 @@ export default function StartSection() {
               {visitDetails.map(({ label, value }) => (
                 <div className={styles.visitDetail} key={label}>
                   <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <dd>
+                    {label === "푸드카" && (
+                      <PhotoSlot
+                        className={styles.foodTruckPhoto}
+                        src={business.foodTruckPhoto}
+                        label="푸드카"
+                        ratio="16 / 9"
+                        sizes="(max-width: 699px) 70vw, (max-width: 1100px) 40vw, 500px"
+                      />
+                    )}
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>

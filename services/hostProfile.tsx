@@ -31,7 +31,13 @@ export default function HostProfile({ className }: { className?: string }) {
           <ul className={styles.career}>
             {host.career.map((item) => (
               <li key={`${item.year}-${item.text}`}>
-                {item.year && <span className={styles.year}>{item.year}</span>}
+                {item.year && (
+                  <span className={styles.year}>
+                    {item.endYear
+                      ? `${item.year} ~ ${item.endYear}`
+                      : item.year}
+                  </span>
+                )}
                 <span>{item.text}</span>
               </li>
             ))}

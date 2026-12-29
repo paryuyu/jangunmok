@@ -18,7 +18,7 @@ const walgong = localFont({
 });
 
 const description =
-  "전북 순창군 동계면에 있는 장구목 휴게실입니다. 매점 상품과 묵·장 만들기 체험 프로그램을 안내합니다.";
+  "전북 순창군 동계면에 있는 장구목 휴게실입니다. 매점 상품과 묵·장·꽃차·자연요리 체험 프로그램을 안내합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
